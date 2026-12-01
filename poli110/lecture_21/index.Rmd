@@ -1,8 +1,12 @@
 ---
-title: "POLI 110: Confounding"
+title: "POLI 110"
 author: "Michael Weaver"
-date: "November 27, 2025"
-output: ioslides_presentation
+date: "December 1, 2026"
+output:
+  ioslides_presentation:
+    css: ../styles.css
+    widescreen: true
+    incremental: false
 ---
 
 ```{r setup, include=FALSE}
@@ -34,15 +38,15 @@ require(stringr)
 
 ---
 
-| Solution | How Bias<br>Solved | Which Bias<br>Removed | Assumes | Internal<br>Validity | External<br>Validity |
-|--------------------|------------------------------|------------------------------------------------|---------|----------------------|----------------------|
-| Experiment | Randomization<br>Breaks $W \rightarrow X$ link | **All** confounding variables | 1. $X$ is random<br> 2. Change only $X$ | High | Low | 
-| Conditioning | Hold confounders<br>constant | Only confounders <br> conditioned on | 1. Condition on all confounders <br> 2. Low measurement error<br> 3. Cases similar in $W$ | Low | High |
+| Solution | How Bias<br>Solved |  Bias<br>Removed? | Assumptions | Internal<br>Validity | External<br>Validity |
+|----------|---------------|---------------|--------------------|-----|-----|
+| Experiment | Randomization<br>Breaks $W \rightarrow X$ link | **All** confounding variables | $i.$ $X$ is random;<br>$ii.$Change only $X$ | High | Low | 
+| Conditioning |  Hold confounders<br>constant | Only variables <br> conditioned on |  $i.$Condition on all confounders ($W$); <br>$ii.$ Low measurement error ($W$); <br>$iii.$ Have similar cases in $W$  | Low | High |
 
 
 ---
 
-Yesterday
+In 2025...
 
 <iframe width="560" height="315" src="https://www.youtube.com/embed/KuSB279t6b0?si=jyu6mRmKcmqOOCCm" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
@@ -66,11 +70,12 @@ hc[, month := month(incident_date)]
 hc_m = hc[, .(count = .N) , by = month]
 hc_d = hc[, .(count = .N) , by = .(incident_date, month)]
 
-ggplot(hc_m[month %in% 10:11], aes(x = factor(month, levels = c(10,11), labels = c("Before", "After")), y = count)) +
+ggplot(hc_m[month %in% 10:11], aes(x = factor(month, levels = c(10,11), labels = c("Before Truck Attack", "After Truck Attack")), y = count)) +
   geom_bar(stat = 'identity') +
   theme_bw() +
   xlab("Month") + 
-  ylab("Anti-Muslim Hate Crimes in the US")
+  ylab("Anti-Muslim Hate Crimes in the US") +
+  ggtitle("2017")
 
 ```
 
@@ -151,9 +156,9 @@ ggplot(clinton_rally[t_window %in% c(0,1) & min_window <= 0 & max_window >= 1], 
 
 **Conditioning** removes confounding by:
 
-- **identify** possible confounding variables
-- **measure** confounding variables
-- relationship b/t $X$ and $Y$ for cases with **similar value** of confounding variables $W$.
+- **identify** possible confounding variables $W$
+- **measure** confounding variables $W$
+- **correlation** of $X$ and $Y$ for cases with **similar value** of confounding variables $W$.
 
 
 ## Design Based Solutions
@@ -245,18 +250,20 @@ ggplot(aes(x = x, y = y, xend = xend, yend = yend)) +
 **All** confounding variables (affect whether a rally occurs; affect hate crimes) that are **unchanging over time** (before to) are held constant.
 
 - because held constant, cannot produce confounding
-- e.g., demographic features, political leaning, location/geography, long-term economic trends, 8chan white nationalists
-- any variable that **does not change *in the time period of the comparison* ** (in this case, two months) held constant
-- does not matter if we can think of or even measure the confounders
+
+    - e.g., demographic features, political leaning, location/geography, long-term economic trends, 8chan white nationalists
+    
+- any variable that **does not change *in the time period of the comparison* ** held constant
+- no need to think of or measure the confounders
 
 ---
 
 
-| Solution | How Bias<br>Solved | Which Bias<br>Removed | Assumes | Internal<br>Validity | External<br>Validity |
-|--------------------|------------------------------|------------------------------------------------|---------|----------------------|----------------------|
-| Experiment | Randomization<br>Breaks $W \rightarrow X$ link | **All** confounding variables | 1. $X$ is random<br> 2. Change only $X$ | High | Low | 
-| Conditioning | Hold confounders<br>constant | Only confounders <br> conditioned on | 1. Condition on all confounders <br> 2. Low measurement error<br> 3. Cases similar in $W$ | Low | High |
-| Before and After | Hold confounders <br> constant | **variables <br> unchanging <br> over time** | ? | ? | ? | 
+| Solution | How Bias<br>Solved |  Bias<br>Removed? | Assumptions | Internal<br>Validity | External<br>Validity |
+|----------|---------------|---------------|--------------------|-----|-----|
+| Experiment | Randomization<br>Breaks $W \rightarrow X$ link | **All** confounding variables | $i.$ $X$ is random;<br>$ii.$Change only $X$ | High | Low | 
+| Conditioning |  Hold confounders<br>constant | Only variables <br> conditioned on |  $i.$Condition on all confounders ($W$); <br>$ii.$ Low measurement error ($W$); <br>$iii.$ Have similar cases in $W$  | Low | High |
+| Before and After | Hold confounders <br> constant | **variables unchanging <br> over time** | ? | ? | ? | 
 
 
 # Before and After Assumptions...
@@ -297,7 +304,14 @@ ggplot(trump_rally[t_window %in% c(0,1) & min_window <= 0 & max_window >= 1], ae
   stat_summary(fun=mean, geom="point", color="black") +
   geom_vline(xintercept = 1.5, colour = 'darkgray', linetype = 'dashed') +
   geom_hline(yintercept = 0) +
-  geom_line(data = cf, aes(x = t_window + 1, y = hc_per_capita), colour = 'red', linetype = 'dashed') +
+  annotate("segment", 
+           x = "Before", xend = "After", 
+           y = cf[t_window %in% 1, hc_per_capita], yend = cf[t_window %in% 1, hc_per_capita], 
+           color = "red", linewidth = 0.5, linetype = "dashed") +
+  # Dot at the end of the line ("Treatment A", y_height)
+  annotate("point", 
+           x = "After", y = cf[t_window %in% 1, hc_per_capita], 
+           color = "red", size = 2)+
   theme_bw() + 
   xlab("(X) Time Since Rally - Months") +
   ylab("(Y) Hate Crimes per Capita") +
@@ -310,17 +324,15 @@ ggplot(trump_rally[t_window %in% c(0,1) & min_window <= 0 & max_window >= 1], ae
 
 ### External Validity
 
-- We can examine "real world" causes of interest
-- BUT... limited set of cases (only find effects of cases with change in $X$ over time)
+- We can examine "real world" causes (e.g. rallies, assassinations, etc.)
+- BUT... limited set of cases (only find effects for cases with change in $X$ over time)
 
 Not *quite* as widely applicable as confounding... $\to$ Higher, but not Highest external validity
 
-## Before and After 
+## Before and After: Assumptions
 
-### Assumptions:
-
-- assume that counterfactual potential outcomes of $Y$ without $X$ **after** $X$ happens, same as factual $Y$ without $X$ **before** $X$ happens
-- equivalently: assume there are **no variables** $W$ that affect $Y$ and *change over time* with $X$.
+- **assume** that counterfactual potential outcomes of $Y$ without $X$ **after** $X$ happens, same as factual $Y$ without $X$ **before** $X$ happens
+- equivalently: **assume** there are **no variables** $W$ that affect $Y$ and *change over time* with $X$.
 
 Any $W$ that affects $Y$ and changes with $X$ will produce confounding **even if it does not *cause*** $X$.
 
@@ -333,7 +345,7 @@ Any $W$ that affects $Y$ and changes with $X$ will produce confounding **even if
 
 Must assume there are **no variables** $W$ that affect $Y$ and *change over time* with $X$.
 
-### **Why might this assumption fail?**
+**Why might this assumption fail** in the Trump rally example?
 
 >- Did Trump rallies take place in places that are already **trending** toward having more hate crimes?
 >- Is it possible that Trump wanted to avoid controversy and waited to hold rallies in places until they had a month with a lower-than-usual number of hate crimes? (board)
@@ -402,17 +414,24 @@ Mostly constant upward trend; no change when rallies occur
 
 ---
 
-Looking at the 2017 Truck attack: by **DAY**
+Did Trump's rhetoric affect anti-Muslim hate crimes?
 
-```{r}
-ggplot(hc_d[month %in% 10:11], aes(x = incident_date, y = count)) +
+```{r, echo = F, message=F, warning=F}
+hc = fread("./crimes_m.csv")
+
+hc[, month := month(incident_date)]
+
+hc_m = hc[, .(count = .N) , by = month]
+hc_d = hc[, .(count = .N) , by = .(incident_date, month)]
+
+ggplot(hc_m[month %in% 10:11], aes(x = factor(month, levels = c(10,11), labels = c("Before Truck Attack", "After Truck Attack")), y = count)) +
   geom_bar(stat = 'identity') +
   theme_bw() +
-  xlab("Day") + 
-  ylab("Anti-Muslim Hate Crimes by Day") +
-  geom_vline(xintercept = as.Date("2017-10-31"), color = 'red')
-```
+  xlab("Month") + 
+  ylab("Anti-Muslim Hate Crimes in the US") +
+  ggtitle("2017")
 
+```
 
 ---
 
@@ -427,6 +446,22 @@ ggplot(hc_m, aes(x = month, y = count)) +
   ylab("Anti-Muslim Hate Crimes by Month") +
   geom_vline(xintercept = 10.5, color = 'red')
 ```
+
+
+---
+
+Looking at the 2017 Truck attack: by **DAY**
+
+```{r}
+ggplot(hc_d[month %in% 10:11], aes(x = incident_date, y = count)) +
+  geom_bar(stat = 'identity') +
+  theme_bw() +
+  xlab("Day") + 
+  ylab("Anti-Muslim Hate Crimes by Day") +
+  geom_vline(xintercept = as.Date("2017-10-31"), color = 'red')
+```
+
+
 
 
 ---
@@ -481,18 +516,18 @@ ggplot(temp, aes(x = as.factor(t_window), y = (hc_per_capita_alt))) +
 ---
 
 
-| Solution | How Bias<br>Solved | Which Bias<br>Removed | Assumes | Internal<br>Validity | External<br>Validity |
-|--------------------|------------------------------|------------------------------------------------|---------|----------------------|----------------------|
-| Experiment | Randomization<br>Breaks $W \rightarrow X$ link | **All** confounding variables | 1. $X$ is random<br> 2. Change only $X$ | High | Low | 
-| Conditioning | Hold confounders<br>constant | Only confounders <br> conditioned on | 1. Condition on all confounders <br> 2. Low measurement error<br> 3. Cases similar in $W$ | Low | High |
-| Before and After | Hold confounders <br> constant | variables <br> unchanging <br> over time | No causes of $Y$ <br> change w/ $X$ | Lower | Higher | 
+| Solution | How Bias<br>Solved |  Bias<br>Removed? | Assumptions | Internal<br>Validity | External<br>Validity |
+|----------|---------------|---------------|--------------------|-----|-----|
+| Experiment | Randomization<br>Breaks $W \rightarrow X$ link | **All** confounding variables | $i.$ $X$ is random;<br>$ii.$Change only $X$ | High | Low | 
+| Conditioning |  Hold confounders<br>constant | Only variables <br> conditioned on |  $i.$Condition on all confounders ($W$); <br>$ii.$ Low measurement error ($W$); <br>$iii.$ Have similar cases in $W$  | Low | High |
+| Before and After | Hold confounders <br> constant | variables unchanging <br> over time | $i.$ No causes of $Y$ change w/ $X$ | Lower | Higher | 
 
 
 # Beyond Before and After
 
 ## Example: AI
 
-<img src="https://i0.wp.com/www.edwardconard.com/wp-content/uploads/2025/07/33315-is-ai-killing-graduate-jobs-image-gallery-image-01.png?fit=1054%2C1048&ssl=1" width=70%>
+<img src="https://i0.wp.com/www.edwardconard.com/wp-content/uploads/2025/07/33315-is-ai-killing-graduate-jobs-image-gallery-image-01.png?fit=1054%2C1048&ssl=1" width=50%>
 
 
 ## Example: Gun Laws
@@ -821,11 +856,17 @@ but we **can observe** the trends in **other states** that **did not change** th
 
 ---
 
-<img src='http://ontheworldmap.com/usa/state/missouri/map-of-arkansas-and-missouri-max.jpg' width = 30%>
+<div class="columns-2">
 
-Arkansas has a different history that Missouri, so there are differences that are unchanging between them. 
+<img src='http://ontheworldmap.com/usa/state/missouri/map-of-arkansas-and-missouri-max.jpg' width = 80%>
 
-But, if Arkansas experiences same regional economic, political, cultural, weather trends as Missouri, they likely share the **same trends over time**.
+Arkansas has a different history than Missouri, so there are differences that are unchanging between them. 
+
+But, **if** Arkansas **experiences same** regional economic, political, cultural, weather **trends** as Missouri, they likely share the **same crime trends over time**.
+
+</div>
+
+
 
 ---
 
@@ -1010,7 +1051,7 @@ In order to infer $X$ causes $Y$ if $X,Y$ correlated in difference-in-difference
 ### **Assumption**
 
 - we assume the observed **trend** in $Y$ for "untreated" case is **equal to** the "counterfactual trend" in $Y$ for the "treated" case.
-- Equivalently: we assume "treated" and "untreated" have the "parallel trends" in $Y$, absent the change in $X$.
+- Equivalently: we assume "treated" and "untreated" have **"parallel trends"** in $Y$, absent the change in $X$.
 - Equivalently: **no variables** that affect $Y$ and **change over time differently** in "treated" and "untreated" cases
 
 ---
@@ -1063,10 +1104,10 @@ When is the assumption plausible?
 
 ---
 
-| Solution | How Bias<br>Solved | Which Bias<br>Removed | Assumes | Internal<br>Validity | External<br>Validity |
-|--------------------|------------------------------|------------------------------------------------|---------|----------------------|----------------------|
-| Experiment | Randomization<br>Breaks $W \rightarrow X$ link | **All** confounding variables | 1. $X$ is random<br> 2. Change only $X$ | Highest | Lowest | 
-| Conditioning | Hold confounders<br>constant | Only variables <br> conditioned on | see above  | Lowest | Highest |
-| Before and After | Hold confounders <br> constant | variables <br> unchanging <br> over time | No causes of $Y$ <br> change w/ $X$ | Lower | Higher | 
+| Solution | How Bias<br>Solved |  Bias<br>Removed? | Assumptions | Internal<br>Validity | External<br>Validity |
+|----------|---------------|---------------|--------------------|-----|-----|
+| Experiment | Randomization<br>Breaks $W \rightarrow X$ link | **All** confounding variables | $i.$ $X$ is random;<br>$ii.$Change only $X$ | High | Low | 
+| Conditioning |  Hold confounders<br>constant | Only variables <br> conditioned on |  $i.$Condition on all confounders ($W$); <br>$ii.$ Low measurement error ($W$); <br>$iii.$ Have similar cases in $W$  | Low | High |
+| Before and After | Hold confounders <br> constant | variables unchanging <br> over time | $i.$ No causes of $Y$ change w/ $X$ | Lower | Higher |
 | Diff in Diff | Hold confounders <br> constant | unchanging and <br> similarly changing | Parallel trends | Higher | Lower | 
 
