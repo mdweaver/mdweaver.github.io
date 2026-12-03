@@ -1,8 +1,12 @@
 ---
 title: "POLI 110: Confounding"
 author: "Michael Weaver"
-date: "December 2, 2025"
-output: ioslides_presentation
+date: "December 3, 2026"
+output:
+  ioslides_presentation:
+    css: ../styles.css
+    widescreen: true
+    incremental: false
 ---
 
 ```{r setup, include=FALSE}
@@ -37,7 +41,6 @@ guns_all = guns_use
     - Assumptions?
     - Example
 
-# Recap
 
 
 ## Solutions to Confounding
@@ -48,53 +51,57 @@ guns_all = guns_use
 - With assumptions, can say confounding/bias is not a problem
 
 
+<!-- --- -->
+
+<!-- <div style="position:relative; width:100%; padding-top:56.25%; padding-bottom:40px;"><iframe src="https://www.ispot.tv/share/6e6d" style="position:absolute; top:0; right:0; left:0; bottom:0; width:100%; height:100%;" frameborder="0" scrolling="no" allowfullscreen=""></iframe></div> -->
+
+<!-- --- -->
+
+<!-- <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@larreth/video/7506577859855830328" data-video-id="7506577859855830328" style="max-width: 605px;min-width: 325px;" > <section> <a target="_blank" title="@larreth" href="https://www.tiktok.com/@larreth?refer=embed">@larreth</a> These Jobs Will Fall First As AI Takes Over 🚨 My cousin just lost his data entry job in Bloemfontein. No warning, no ceremony.  The company replaced his entire team with an AI system that does all their work in just minutes. It’s the canary in the coal mine. If your job involves predictable patterns or repetitive tasks, you’re already on borrowed time. 🕰️ The pattern is clear: AI is replacing routine jobs first. But here’s the silver lining: jobs like prompt engineering didn’t even exist two years ago. The work isn’t disappearing—it’s changing. And those who adapt will thrive. The real challenge? The window to prepare is closing faster than we want to admit. Are you ready to pivot? The time to future-proof your career is NOW. <a title="ai" target="_blank" href="https://www.tiktok.com/tag/ai?refer=embed">#AI</a> <a title="artificialintelligence" target="_blank" href="https://www.tiktok.com/tag/artificialintelligence?refer=embed">#ArtificialIntelligence</a> <a title="futureofwork" target="_blank" href="https://www.tiktok.com/tag/futureofwork?refer=embed">#FutureOfWork</a> <a title="jobmarket" target="_blank" href="https://www.tiktok.com/tag/jobmarket?refer=embed">#JobMarket</a> <a title="careerchange" target="_blank" href="https://www.tiktok.com/tag/careerchange?refer=embed">#CareerChange</a> <a title="automation" target="_blank" href="https://www.tiktok.com/tag/automation?refer=embed">#Automation</a> <a title="techtrends" target="_blank" href="https://www.tiktok.com/tag/techtrends?refer=embed">#TechTrends</a> <a title="digitaltransformation" target="_blank" href="https://www.tiktok.com/tag/digitaltransformation?refer=embed">#DigitalTransformation</a> <a title="jobloss" target="_blank" href="https://www.tiktok.com/tag/jobloss?refer=embed">#JobLoss</a> <a title="airevolution" target="_blank" href="https://www.tiktok.com/tag/airevolution?refer=embed">#AIRevolution</a> <a title="innovation" target="_blank" href="https://www.tiktok.com/tag/innovation?refer=embed">#Innovation</a> <a title="futurejobs" target="_blank" href="https://www.tiktok.com/tag/futurejobs?refer=embed">#FutureJobs</a> <a title="adaptordie" target="_blank" href="https://www.tiktok.com/tag/adaptordie?refer=embed">#AdaptOrDie</a> <a title="reskilling" target="_blank" href="https://www.tiktok.com/tag/reskilling?refer=embed">#Reskilling</a> <a title="upskilling" target="_blank" href="https://www.tiktok.com/tag/upskilling?refer=embed">#Upskilling</a> <a title="techcareers" target="_blank" href="https://www.tiktok.com/tag/techcareers?refer=embed">#TechCareers</a> <a title="aiimpact" target="_blank" href="https://www.tiktok.com/tag/aiimpact?refer=embed">#AIImpact</a> <a title="worklife" target="_blank" href="https://www.tiktok.com/tag/worklife?refer=embed">#WorkLife</a> <a title="careerdevelopment" target="_blank" href="https://www.tiktok.com/tag/careerdevelopment?refer=embed">#CareerDevelopment</a> <a title="aijobs" target="_blank" href="https://www.tiktok.com/tag/aijobs?refer=embed">#AIJobs</a> <a title="jobsecurity" target="_blank" href="https://www.tiktok.com/tag/jobsecurity?refer=embed">#JobSecurity</a> <a title="aiinbusiness" target="_blank" href="https://www.tiktok.com/tag/aiinbusiness?refer=embed">#AIInBusiness</a> <a title="aichangeseverything" target="_blank" href="https://www.tiktok.com/tag/aichangeseverything?refer=embed">#AIChangesEverything</a> <a title="automationera" target="_blank" href="https://www.tiktok.com/tag/automationera?refer=embed">#AutomationEra</a> <a title="careergrowth" target="_blank" href="https://www.tiktok.com/tag/careergrowth?refer=embed">#CareerGrowth</a> <a title="techfuture" target="_blank" href="https://www.tiktok.com/tag/techfuture?refer=embed">#TechFuture</a> <a title="aiadvancements" target="_blank" href="https://www.tiktok.com/tag/aiadvancements?refer=embed">#AIAdvancements</a> <a title="workplacetrends" target="_blank" href="https://www.tiktok.com/tag/workplacetrends?refer=embed">#WorkplaceTrends</a> <a title="aiinnovation" target="_blank" href="https://www.tiktok.com/tag/aiinnovation?refer=embed">#AIInnovation</a> <a title="jobdisruption" target="_blank" href="https://www.tiktok.com/tag/jobdisruption?refer=embed">#JobDisruption</a> <a title="careertips" target="_blank" href="https://www.tiktok.com/tag/careertips?refer=embed">#careertips</a> <a target="_blank" title="♬ LEGACY 2 - Ogryzek" href="https://www.tiktok.com/music/LEGACY-2-7481320831231248401?refer=embed">♬ LEGACY 2 - Ogryzek</a> </section> </blockquote> <script async src="https://www.tiktok.com/embed.js"></script> -->
+
+<!-- --- -->
+
+
+<!-- **What might be some confounding variables if...** -->
+
+
+<!-- **we just compared the number of people employed in jobs are at risk /not at risk to AI replacement?** -->
+
+<!-- --- -->
+
+<!-- <img src = "https://www.gzeromedia.com/media-library/graph-of-new-college-graduate-unemployment-compared-to-the-national-average-with-new-graduate-unemployment-surpassing-the-nati.png?id=61518124&width=700&height=500"> -->
+
+<!-- --- -->
+
+
+<!-- <img src="https://www.jpmorgan.com/content/dam/jpm/cib/complex/content/research/ai_jobs_report_25/College_Grad_Graph.svg"> -->
+
+
+<!-- --- -->
+
+<!-- <img src="https://i0.wp.com/www.edwardconard.com/wp-content/uploads/2025/07/33315-is-ai-killing-graduate-jobs-image-gallery-image-01.png?fit=700%2C500&ssl=1" width=60%> -->
+
+
+<!-- >- What kind of Comparison is this? -->
+<!-- >- What must we **assume** for this to show the effect of AI? -->
+
+<!-- --- -->
+
+<!-- **What might be some confounding variables if ...** -->
+
+<!-- **we just compared employment in jobs at risk of AI replacement before and after mass adoption of AI?** -->
+
+<!-- --- -->
+
 ---
 
-<div style="position:relative; width:100%; padding-top:56.25%; padding-bottom:40px;"><iframe src="https://www.ispot.tv/share/6e6d" style="position:absolute; top:0; right:0; left:0; bottom:0; width:100%; height:100%;" frameborder="0" scrolling="no" allowfullscreen=""></iframe></div>
+| Solution | How Bias<br>Solved |  Bias<br>Removed? | Assumptions | Internal<br>Validity | External<br>Validity |
+|----------|---------------|---------------|--------------------|-----|-----|
+| Experiment | Randomization<br>Breaks $W \rightarrow X$ link | **All** confounding variables | $i.$ $X$ is random;<br>$ii.$Change only $X$ | High | Low | 
+| Conditioning |  Hold confounders<br>constant | Only variables <br> conditioned on |  $i.$Condition on all confounders ($W$); <br>$ii.$ Low measurement error ($W$); <br>$iii.$ Have similar cases in $W$  | Low | High |
+| Before and After | Hold confounders <br> constant | variables unchanging <br> over time | $i.$ No causes of $Y$ change w/ $X$ | Lower | Higher |
+| Diff in Diff | Hold confounders <br> constant | unchanging and <br> similarly changing | Parallel trends | Higher | Lower | 
 
----
-
-<blockquote class="tiktok-embed" cite="https://www.tiktok.com/@larreth/video/7506577859855830328" data-video-id="7506577859855830328" style="max-width: 605px;min-width: 325px;" > <section> <a target="_blank" title="@larreth" href="https://www.tiktok.com/@larreth?refer=embed">@larreth</a> These Jobs Will Fall First As AI Takes Over 🚨 My cousin just lost his data entry job in Bloemfontein. No warning, no ceremony.  The company replaced his entire team with an AI system that does all their work in just minutes. It’s the canary in the coal mine. If your job involves predictable patterns or repetitive tasks, you’re already on borrowed time. 🕰️ The pattern is clear: AI is replacing routine jobs first. But here’s the silver lining: jobs like prompt engineering didn’t even exist two years ago. The work isn’t disappearing—it’s changing. And those who adapt will thrive. The real challenge? The window to prepare is closing faster than we want to admit. Are you ready to pivot? The time to future-proof your career is NOW. <a title="ai" target="_blank" href="https://www.tiktok.com/tag/ai?refer=embed">#AI</a> <a title="artificialintelligence" target="_blank" href="https://www.tiktok.com/tag/artificialintelligence?refer=embed">#ArtificialIntelligence</a> <a title="futureofwork" target="_blank" href="https://www.tiktok.com/tag/futureofwork?refer=embed">#FutureOfWork</a> <a title="jobmarket" target="_blank" href="https://www.tiktok.com/tag/jobmarket?refer=embed">#JobMarket</a> <a title="careerchange" target="_blank" href="https://www.tiktok.com/tag/careerchange?refer=embed">#CareerChange</a> <a title="automation" target="_blank" href="https://www.tiktok.com/tag/automation?refer=embed">#Automation</a> <a title="techtrends" target="_blank" href="https://www.tiktok.com/tag/techtrends?refer=embed">#TechTrends</a> <a title="digitaltransformation" target="_blank" href="https://www.tiktok.com/tag/digitaltransformation?refer=embed">#DigitalTransformation</a> <a title="jobloss" target="_blank" href="https://www.tiktok.com/tag/jobloss?refer=embed">#JobLoss</a> <a title="airevolution" target="_blank" href="https://www.tiktok.com/tag/airevolution?refer=embed">#AIRevolution</a> <a title="innovation" target="_blank" href="https://www.tiktok.com/tag/innovation?refer=embed">#Innovation</a> <a title="futurejobs" target="_blank" href="https://www.tiktok.com/tag/futurejobs?refer=embed">#FutureJobs</a> <a title="adaptordie" target="_blank" href="https://www.tiktok.com/tag/adaptordie?refer=embed">#AdaptOrDie</a> <a title="reskilling" target="_blank" href="https://www.tiktok.com/tag/reskilling?refer=embed">#Reskilling</a> <a title="upskilling" target="_blank" href="https://www.tiktok.com/tag/upskilling?refer=embed">#Upskilling</a> <a title="techcareers" target="_blank" href="https://www.tiktok.com/tag/techcareers?refer=embed">#TechCareers</a> <a title="aiimpact" target="_blank" href="https://www.tiktok.com/tag/aiimpact?refer=embed">#AIImpact</a> <a title="worklife" target="_blank" href="https://www.tiktok.com/tag/worklife?refer=embed">#WorkLife</a> <a title="careerdevelopment" target="_blank" href="https://www.tiktok.com/tag/careerdevelopment?refer=embed">#CareerDevelopment</a> <a title="aijobs" target="_blank" href="https://www.tiktok.com/tag/aijobs?refer=embed">#AIJobs</a> <a title="jobsecurity" target="_blank" href="https://www.tiktok.com/tag/jobsecurity?refer=embed">#JobSecurity</a> <a title="aiinbusiness" target="_blank" href="https://www.tiktok.com/tag/aiinbusiness?refer=embed">#AIInBusiness</a> <a title="aichangeseverything" target="_blank" href="https://www.tiktok.com/tag/aichangeseverything?refer=embed">#AIChangesEverything</a> <a title="automationera" target="_blank" href="https://www.tiktok.com/tag/automationera?refer=embed">#AutomationEra</a> <a title="careergrowth" target="_blank" href="https://www.tiktok.com/tag/careergrowth?refer=embed">#CareerGrowth</a> <a title="techfuture" target="_blank" href="https://www.tiktok.com/tag/techfuture?refer=embed">#TechFuture</a> <a title="aiadvancements" target="_blank" href="https://www.tiktok.com/tag/aiadvancements?refer=embed">#AIAdvancements</a> <a title="workplacetrends" target="_blank" href="https://www.tiktok.com/tag/workplacetrends?refer=embed">#WorkplaceTrends</a> <a title="aiinnovation" target="_blank" href="https://www.tiktok.com/tag/aiinnovation?refer=embed">#AIInnovation</a> <a title="jobdisruption" target="_blank" href="https://www.tiktok.com/tag/jobdisruption?refer=embed">#JobDisruption</a> <a title="careertips" target="_blank" href="https://www.tiktok.com/tag/careertips?refer=embed">#careertips</a> <a target="_blank" title="♬ LEGACY 2 - Ogryzek" href="https://www.tiktok.com/music/LEGACY-2-7481320831231248401?refer=embed">♬ LEGACY 2 - Ogryzek</a> </section> </blockquote> <script async src="https://www.tiktok.com/embed.js"></script>
-
----
-
-
-**What might be some confounding variables if...**
-
-
-**we just compared the number of people employed in jobs are at risk /not at risk to AI replacement?**
-
----
-
-<img src = "https://www.gzeromedia.com/media-library/graph-of-new-college-graduate-unemployment-compared-to-the-national-average-with-new-graduate-unemployment-surpassing-the-nati.png?id=61518124&width=700&height=500">
-
----
-
-
-<img src="https://www.jpmorgan.com/content/dam/jpm/cib/complex/content/research/ai_jobs_report_25/College_Grad_Graph.svg">
-
-
----
-
-<img src="https://i0.wp.com/www.edwardconard.com/wp-content/uploads/2025/07/33315-is-ai-killing-graduate-jobs-image-gallery-image-01.png?fit=700%2C500&ssl=1" width=60%>
-
-
->- What kind of Comparison is this?
->- What must we **assume** for this to show the effect of AI?
-
----
-
-**What might be some confounding variables if ...**
-
-**we just compared employment in jobs at risk of AI replacement before and after mass adoption of AI?**
-
----
-
-| Solution | How Bias<br>Solved | Which Bias<br>Removed | Assumes | Internal<br>Validity | External<br>Validity |
-|--------------------|------------------------------|------------------------------------------------|---------|----------------------|----------------------|
-| Experiment | Randomization<br>Breaks $W \rightarrow X$ link | **All** confounding variables | 1. $X$ is random<br> 2. Change only $X$ | Highest | Lowest | 
-| Conditioning | Hold confounders<br>constant | Only variables <br> conditioned on | 1. Condition on all confounders <br> 2. Low measurement error<br> 3. Cases similar in $W$ | Lowest | Highest |
-| Before and After | Hold confounders <br> constant | variables <br> unchanging <br> over time | No causes of $Y$ <br> change w/ $X$ | Lower | Higher | 
 
 # Before and After Limitations
 
@@ -230,79 +237,79 @@ ggplot(data = plot_data, aes(x = Year, y = gun_rate, linetype = Trend, colour = 
 
 Many possible counterfactual trends... 
 
----
+<!-- --- -->
 
-```{r, echo = F, message=F, warning=F}
-
-
-ggplot(data = plot_data, aes(x = Year, y = gun_rate, linetype = Trend, colour = Trend, group = State)) +
-  geom_line() +
-  geom_point() +
-  geom_vline(xintercept = 2007.5, linetype = 2, colour= 'black') +
-  theme_bw() +
-  ylim(0,8) +
-  scale_x_continuous(breaks=c(1999:2008)) + 
-  scale_color_manual(values=c("black", "red")) + 
-  scale_linetype_manual(values=c("solid", "longdash")) +
-  ylab("Firearms Homicide Rate") +
-  geom_segment(data = effects[1], aes(x = Year, 
-                   xend = Year, 
-                   y = start,
-                   yend = end,
-                   linetype = NULL,
-                   colour = NULL,
-                   group = NULL
-                   ),
-                  show.legend = FALSE,
-                  linewidth = 1,
-                  arrow = arrow(length = unit(0.25, "cm")),
-               color = c("#F8766D")) + 
-  ggtitle("Firearms Homicide Rate:", subtitle = "Missouri Trends, factual and possible counterfactuals") + 
-  theme(legend.position = 'bottom') + 
-  theme(text = element_text(size = 15))  
-```
-
-Which counterfactual trend is right?
-
----
-
-```{r, echo = F, message=F, warning=F}
+<!-- ```{r, echo = F, message=F, warning=F} -->
 
 
-ggplot(data = plot_data, aes(x = Year, y = gun_rate, linetype = Trend, colour = Trend, group = State)) +
-  geom_line() +
-  geom_point() +
-  geom_vline(xintercept = 2007.5, linetype = 2, colour= 'black') +
-  theme_bw() +
-  ylim(0,8) +
-  scale_x_continuous(breaks=c(2007:2008)) + 
-  scale_color_manual(values=c("black", "red")) + 
-  scale_linetype_manual(values=c("solid", "longdash")) +
-  ylab("Firearms Homicide Rate") +
-  geom_segment(data = effects[1:2], aes(x = Year, 
-                   xend = Year, 
-                   y = start,
-                   yend = end,
-                   linetype = NULL,
-                   colour = NULL,
-                   group = NULL
-                   ),
-                  show.legend = FALSE,
-                  linewidth = 1,
-                  arrow = arrow(length = unit(0.25, "cm")),
-               color = c("#F8766D", '#619CFF')) + 
-  ggtitle("Firearms Homicide Rate:", subtitle = "Missouri Trends, factual and counterfactual") + 
-  theme(legend.position = 'bottom') + 
-  theme(text = element_text(size = 15))  
-```
+<!-- ggplot(data = plot_data, aes(x = Year, y = gun_rate, linetype = Trend, colour = Trend, group = State)) + -->
+<!--   geom_line() + -->
+<!--   geom_point() + -->
+<!--   geom_vline(xintercept = 2007.5, linetype = 2, colour= 'black') + -->
+<!--   theme_bw() + -->
+<!--   ylim(0,8) + -->
+<!--   scale_x_continuous(breaks=c(1999:2008)) +  -->
+<!--   scale_color_manual(values=c("black", "red")) +  -->
+<!--   scale_linetype_manual(values=c("solid", "longdash")) + -->
+<!--   ylab("Firearms Homicide Rate") + -->
+<!--   geom_segment(data = effects[1], aes(x = Year,  -->
+<!--                    xend = Year,  -->
+<!--                    y = start, -->
+<!--                    yend = end, -->
+<!--                    linetype = NULL, -->
+<!--                    colour = NULL, -->
+<!--                    group = NULL -->
+<!--                    ), -->
+<!--                   show.legend = FALSE, -->
+<!--                   linewidth = 1, -->
+<!--                   arrow = arrow(length = unit(0.25, "cm")), -->
+<!--                color = c("#F8766D")) +  -->
+<!--   ggtitle("Firearms Homicide Rate:", subtitle = "Missouri Trends, factual and possible counterfactuals") +  -->
+<!--   theme(legend.position = 'bottom') +  -->
+<!--   theme(text = element_text(size = 15))   -->
+<!-- ``` -->
 
-Which counterfactual trend is right?
+<!-- Which counterfactual trend is right? -->
 
----
+<!-- --- -->
 
-<img src="https://i0.wp.com/www.edwardconard.com/wp-content/uploads/2025/07/33315-is-ai-killing-graduate-jobs-image-gallery-image-01.png?fit=1054%2C1048&ssl=1" width=60%>
+<!-- ```{r, echo = F, message=F, warning=F} -->
 
->- What should the counterfactual trend be here? 
+
+<!-- ggplot(data = plot_data, aes(x = Year, y = gun_rate, linetype = Trend, colour = Trend, group = State)) + -->
+<!--   geom_line() + -->
+<!--   geom_point() + -->
+<!--   geom_vline(xintercept = 2007.5, linetype = 2, colour= 'black') + -->
+<!--   theme_bw() + -->
+<!--   ylim(0,8) + -->
+<!--   scale_x_continuous(breaks=c(2007:2008)) +  -->
+<!--   scale_color_manual(values=c("black", "red")) +  -->
+<!--   scale_linetype_manual(values=c("solid", "longdash")) + -->
+<!--   ylab("Firearms Homicide Rate") + -->
+<!--   geom_segment(data = effects[1:2], aes(x = Year,  -->
+<!--                    xend = Year,  -->
+<!--                    y = start, -->
+<!--                    yend = end, -->
+<!--                    linetype = NULL, -->
+<!--                    colour = NULL, -->
+<!--                    group = NULL -->
+<!--                    ), -->
+<!--                   show.legend = FALSE, -->
+<!--                   linewidth = 1, -->
+<!--                   arrow = arrow(length = unit(0.25, "cm")), -->
+<!--                color = c("#F8766D", '#619CFF')) +  -->
+<!--   ggtitle("Firearms Homicide Rate:", subtitle = "Missouri Trends, factual and counterfactual") +  -->
+<!--   theme(legend.position = 'bottom') +  -->
+<!--   theme(text = element_text(size = 15))   -->
+<!-- ``` -->
+
+<!-- Which counterfactual trend is right? -->
+
+<!-- --- -->
+
+<!-- <img src="https://i0.wp.com/www.edwardconard.com/wp-content/uploads/2025/07/33315-is-ai-killing-graduate-jobs-image-gallery-image-01.png?fit=1054%2C1048&ssl=1" width=60%> -->
+
+<!-- >- What should the counterfactual trend be here?  -->
 
 ## Example: Gun Laws
 
@@ -347,9 +354,9 @@ ggplot(plot_data, aes(x = Year, y = gun_rate, color = State, linetype = Trend)) 
 
 ---
 
-<img src="https://i0.wp.com/www.edwardconard.com/wp-content/uploads/2025/07/33315-is-ai-killing-graduate-jobs-image-gallery-image-01.png?fit=1054%500&ssl=1" width=60%>
+<!-- <img src="https://i0.wp.com/www.edwardconard.com/wp-content/uploads/2025/07/33315-is-ai-killing-graduate-jobs-image-gallery-image-01.png?fit=1054%500&ssl=1" width=60%> -->
 
-How can we apply the same idea here?
+<!-- How can we apply the same idea here? -->
 
 # Differences in Differences
 
@@ -408,7 +415,7 @@ Measuring Employment:
 
 ---
 
-<img src="./ai_jobs_health.png" width = 90%>
+<img src="./ai_jobs_health.png" width = 70%>
 
 ## Design: Difference in Differences
 
@@ -518,34 +525,34 @@ When is the "parallel trends" assumption plausible?
 - Do the treated and untreated cases have parallel trends **before** treatment?
 
 
+<!-- --- -->
+
+<!-- ```{r echo = F, warning = F, message = F} -->
+
+<!-- plot_data = rbind(p_data, cf_data[State %in% "Missouri"]) -->
+<!-- plot_data[, Trend := factor(Trend, levels = c("factual", "assumed\ncounterfactual"))] -->
+<!-- ggplot(plot_data, aes(x = Year, y = gun_rate, color = State, linetype = Trend)) + -->
+<!--   geom_line() + -->
+<!--   geom_point() + -->
+<!--   geom_vline(xintercept = 2007.5, linetype = 2, colour= 'red') + -->
+<!--   theme_bw() + -->
+<!--   ylim(0,7) + -->
+<!--   scale_x_continuous(breaks=c(1999:2012)) +  -->
+<!--   ylab("Firearms Homicide Rate") + -->
+<!--   ggtitle("Firearms Homicide Rate:", subtitle = "Missouri and Arkansas, before and after Missouri PTP repeal") +  -->
+<!--   theme(legend.position = 'bottom') -->
+
+<!-- ``` -->
+
 ---
 
-```{r echo = F, warning = F, message = F}
-
-plot_data = rbind(p_data, cf_data[State %in% "Missouri"])
-plot_data[, Trend := factor(Trend, levels = c("factual", "assumed\ncounterfactual"))]
-ggplot(plot_data, aes(x = Year, y = gun_rate, color = State, linetype = Trend)) +
-  geom_line() +
-  geom_point() +
-  geom_vline(xintercept = 2007.5, linetype = 2, colour= 'red') +
-  theme_bw() +
-  ylim(0,7) +
-  scale_x_continuous(breaks=c(1999:2012)) + 
-  ylab("Firearms Homicide Rate") +
-  ggtitle("Firearms Homicide Rate:", subtitle = "Missouri and Arkansas, before and after Missouri PTP repeal") + 
-  theme(legend.position = 'bottom')
-
-```
-
----
-
-<img src="./ai_jobs_early.png" width = 80%>
+<img src="./ai_jobs_early.png" width = 70%>
 
 Bad news for younger workers
 
 ---
 
-<img src="./ai_jobs_mid.png" width = 80%>
+<img src="./ai_jobs_mid.png" width = 70%>
 
 No news for mid-career workers
 
@@ -570,11 +577,11 @@ Comparing jobs *within* firms (difference in jobs b/t quintile $q$ vs quintile $
 
 ---
 
-| Solution | How Bias<br>Solved | Which Bias<br>Removed | Assumes | Internal<br>Validity | External<br>Validity |
-|--------------------|------------------------------|------------------------------------------------|---------|----------------------|----------------------|
-| Experiment | Randomization<br>Breaks $W \rightarrow X$ link | **All** confounding variables | 1. $X$ is random<br> 2. Change only $X$ | Highest | Lowest | 
-| Conditioning | Hold confounders<br>constant | Only variables <br> conditioned on | see above  | Lowest | Highest |
-| Before and After | Hold confounders <br> constant | variables <br> unchanging <br> over time | No causes of $Y$ <br> change w/ $X$ | Lower | Higher | 
+| Solution | How Bias<br>Solved |  Bias<br>Removed? | Assumptions | Internal<br>Validity | External<br>Validity |
+|----------|---------------|---------------|--------------------|-----|-----|
+| Experiment | Randomization<br>Breaks $W \rightarrow X$ link | **All** confounding variables | $i.$ $X$ is random;<br>$ii.$Change only $X$ | High | Low | 
+| Conditioning |  Hold confounders<br>constant | Only variables <br> conditioned on |  $i.$Condition on all confounders ($W$); <br>$ii.$ Low measurement error ($W$); <br>$iii.$ Have similar cases in $W$  | Low | High |
+| Before and After | Hold confounders <br> constant | variables unchanging <br> over time | $i.$ No causes of $Y$ change w/ $X$ | Lower | Higher |
 | Diff in Diff | Hold confounders <br> constant | unchanging and <br> similarly changing | Parallel trends | Higher | Lower | 
 
 
@@ -612,19 +619,17 @@ Data:
 
 ## Automation and Wages
 
-Rather than looking at wages in industries with more automation, or change in wages in the US over time, use a **difference in differences**: 
+They use a **difference in differences**: compare
 
-They compare:
+- Change in real wages for  groups with **high exposure** to automation between 1980 and 2016 (change in $Y$ for group where $X$ changes)
 
-- Change in real wages for demographic groups with **high exposure** to automation between 1980 and 2016 (change in $Y$ for group where $X$ changes)
-
-- Change in real wages for demographic groups with **low/no exposure** to automation between 1980 and 2016 (change in $Y$ for group where $X$ **does not change**)
+- Change in real wages for  groups with **low/no exposure** to automation between 1980 and 2016 (change in $Y$ for group where $X$ **does not change**)
 
 Assume that **counterfactual trend** in wages for workers exposed to automation **SAME** as **factual trend** in wages for workers **not exposed** to automation.
 
 ---
 
-<img src="./acemoglu_1.png" width=80%>
+<img src="./acemoglu_1.png" width=70%>
 
 For groups with greater increase in automation exposure, greater decline in wages
 
@@ -640,7 +645,7 @@ For this to be the causal effect of automation, need to believe that wages for w
 
 ---
 
-<img src="./acemoglu_2.png" width=80%>
+<img src="./acemoglu_2.png" width=70%>
 
 No differences in wage trends **before** automation.
 
@@ -660,14 +665,14 @@ It still could be that **other things** that affect wages changed **differently*
 
 Luddites?
 
-<center><img src="./luddites_original.png" width=60%></center>
+<center><img src="./luddites_original.png" width=50%></center>
 
 
 ---
 
 Yes... Luddites.
 
-<center><img src="./luddites_gpt_0.png" width=70%></center>
+<center><img src="./luddites_gpt_0.png" width=50%></center>
 
 ---
 
